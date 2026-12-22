@@ -1,0 +1,1 @@
+const KEY='g1615-calligraphy-best';export function saveBest(n){try{if(n>Number(localStorage.getItem(KEY)||0))localStorage.setItem(KEY,String(n));}catch{/* storage optional */}}
