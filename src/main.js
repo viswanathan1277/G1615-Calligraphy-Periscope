@@ -1,0 +1,8 @@
+import {makeGame} from './game.js';import {Renderer} from './renderer.js';import {Input} from './input.js';import {HUD} from './hud.js';import {Sound} from './sound.js';
+const canvas=document.querySelector('#scene'),overlay=document.querySelector('#overlay'),start=document.querySelector('#start'),renderer=new Renderer(canvas),hud=new HUD(),sound=new Sound();let game,raf=0,last=0;
+function show(win,message){game.status=win?'won':'lost';cancelAnimationFrame(raf);document.querySelector('#tag').textContent=win?'FOLIO COMPLETE':'THE INK HAS SET';document.querySelector('#headline').innerHTML=win?(game.level===0?'A passage<br><em>revealed</em>':'The final<br><em>stroke</em>'):'The route is<br><em>obscured</em>';document.querySelector('#description').textContent=message;start.textContent=win&&game.level===0?'ENTER THE FINAL STUDIO ↗':'TRY AGAIN ↗';overlay.classList.remove('hide');}
+function begin(level=0){cancelAnimationFrame(raf);game=makeGame(level);overlay.classList.add('hide');last=performance.now();raf=requestAnimationFrame(loop);}
+const input=new Input(canvas,()=>begin(game?.level||0));
+function loop(now){if(!game||game.status!=='playing')return;const dt=Math.min((now-last)/1000,.04);last=now;game.update(dt,input,show,sound);renderer.draw(game);hud.update(game);raf=requestAnimationFrame(loop);}
+start.addEventListener('click',()=>begin(game?.status==='won'&&game.level===0?1:0));document.querySelector('#sound').addEventListener('click',e=>{e.currentTarget.textContent=sound.toggle()?'♫ SOUND ON':'♫ SOUND OFF';});
+game=makeGame(0);game.status='preview';renderer.draw(game);
