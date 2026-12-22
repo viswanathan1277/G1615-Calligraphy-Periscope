@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {LEVELS,clamp} from '../src/levels.js';import {Periscope} from '../src/periscope.js';import {rectCircle,hitCircle} from '../src/collision.js';
+test('there are two distinct studio layouts',()=>{assert.equal(LEVELS.length,2);assert.equal(LEVELS[0].spills.length,0);assert.equal(LEVELS[1].spills.length,2);});
+test('clamp limits the stalk angle',()=>{assert.equal(clamp(2,-1,1),1);assert.equal(clamp(-2,-1,1),-1);});
+test('periscope alignment uses a narrow tolerance',()=>{const p=new Periscope();assert.equal(p.isAligned({angle:0}),true);assert.equal(p.isAligned({angle:.5}),false);});
+test('circle collision detects overlap',()=>{assert.equal(hitCircle({x:0,y:0,r:5},{x:8,y:0,r:5}),true);assert.equal(hitCircle({x:0,y:0,r:2},{x:8,y:0,r:2}),false);});
+test('rectangle and ink spill collision detects contact',()=>{assert.equal(rectCircle({x:0,y:0,w:20,h:20},{x:22,y:10,r:5}),true);assert.equal(rectCircle({x:0,y:0,w:20,h:20},{x:50,y:50,r:4}),false);});
