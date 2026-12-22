@@ -1,0 +1,1 @@
+The visual world is drawn procedurally on Canvas: layered parchment fibers, ink gates, sentry silhouettes, a rotating prism stalk, and blotted ink pools. No third-party art assets are required.
