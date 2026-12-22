@@ -1,0 +1,2 @@
+export function hitCircle(a,b){return Math.hypot(a.x-b.x,a.y-b.y)<a.r+b.r;}
+export function rectCircle(rect,c){const x=Math.max(rect.x,Math.min(c.x,rect.x+rect.w)),y=Math.max(rect.y,Math.min(c.y,rect.y+rect.h));return Math.hypot(c.x-x,c.y-y)<c.r;}
